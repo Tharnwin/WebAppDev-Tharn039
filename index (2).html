@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Application Development | การพัฒนาเว็บแอปพลิเคชัน</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .code-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        /* ซ่อน section ที่ไม่ได้ active */
+        .section-hidden {
+            display: none;
+        }
+        /* Animation ตอนเปลี่ยนหน้า */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-blue-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="showSection('home')">
+                    <i class="fa-solid fa-laptop-code text-2xl mr-2 text-blue-300"></i>
+                    <span class="font-bold text-xl tracking-wide">WebApp<span class="text-blue-300">Dev</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="showSection('home')" class="nav-btn bg-blue-900 text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300" data-target="home"><i class="fa-solid fa-house mr-1"></i> หน้าแรก</button>
+                        <button onclick="showSection('basics')" class="nav-btn hover:bg-blue-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300" data-target="basics"><i class="fa-brands fa-html5 mr-1"></i> พื้นฐาน</button>
+                        <button onclick="showSection('cms')" class="nav-btn hover:bg-blue-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300" data-target="cms"><i class="fa-brands fa-wordpress mr-1"></i> CMS</button>
+                        <button onclick="showSection('frameworks')" class="nav-btn hover:bg-blue-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300" data-target="frameworks"><i class="fa-brands fa-react mr-1"></i> เฟรมเวิร์ก</button>
+                        <button onclick="showSection('tools')" class="nav-btn hover:bg-blue-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300" data-target="tools"><i class="fa-solid fa-toolbox mr-1"></i> เครื่องมือ</button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-blue-200 hover:text-white hover:bg-blue-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-800 pb-3 pt-2">
+            <div class="px-2 space-y-1 sm:px-3 flex flex-col">
+                <button onclick="showSection('home'); toggleMobileMenu()" class="text-left bg-blue-900 text-white block px-3 py-2 rounded-md text-base font-medium">หน้าแรก</button>
+                <button onclick="showSection('basics'); toggleMobileMenu()" class="text-left text-blue-200 hover:bg-blue-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">พื้นฐาน</button>
+                <button onclick="showSection('cms'); toggleMobileMenu()" class="text-left text-blue-200 hover:bg-blue-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">CMS</button>
+                <button onclick="showSection('frameworks'); toggleMobileMenu()" class="text-left text-blue-200 hover:bg-blue-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">เฟรมเวิร์ก</button>
+                <button onclick="showSection('tools'); toggleMobileMenu()" class="text-left text-blue-200 hover:bg-blue-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">เครื่องมือ</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- SECTION: หน้าแรก (Home) พร้อมประวัติส่วนตัว -->
+        <section id="home" class="content-section fade-in">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden p-8 md:p-12 mb-8 border-t-4 border-blue-600 relative">
+                <!-- Background decoration -->
+                <div class="absolute top-0 right-0 -mt-16 -mr-16 w-64 h-64 bg-blue-100 rounded-full opacity-50 blur-3xl z-0"></div>
+                
+                <div class="md:flex items-center gap-10 relative z-10">
+                    
+                    <!-- Profile / Cover Image -->
+                    <div class="md:w-1/3 flex justify-center mb-8 md:mb-0">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-blue-500 rounded-2xl transform translate-x-3 translate-y-3 opacity-20"></div>
+                            
+                            <!-- เรียกใช้รูปภาพจาก Google Drive โดยใช้ Google User Content Host เพื่อแก้ปัญหาการบล็อกโฮสต์ลิงก์ -->
+                            <img src="https://lh3.googleusercontent.com/d/116UQ5du9K8mCSr3VP6IkKtd18AsLP7Lx" 
+                                 alt="รูปโปรไฟล์ นาย ธารวิน ขวัญนุ้ย" 
+                                 class="rounded-2xl shadow-lg object-cover h-80 w-full max-w-sm border-4 border-white relative z-10"
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80';">
+                        </div>
+                    </div>
+                    
+                    <!-- Student Info & Course Intro -->
+                    <div class="md:w-2/3">
+                        <div class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                            <i class="fa-solid fa-user-graduate mr-1"></i> ประวัติผู้จัดทำ
+                        </div>
+                        
+                        <!-- ชื่อ -->
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">นาย ธารวิน ขวัญนุ้ย</h1>
+                        
+                        <!-- ข้อมูลส่วนตัว -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 mb-6 bg-gray-50 p-5 rounded-xl border border-gray-200 shadow-sm">
+                            <div class="flex items-center">
+                                <div class="bg-white p-2 rounded-lg shadow-sm mr-3 text-blue-600"><i class="fa-solid fa-id-card"></i></div>
+                                <div>
+                                    <p class="text-xs text-gray-500">รหัสนักศึกษา</p>
+                                    <p class="font-semibold text-lg">674295039</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-white p-2 rounded-lg shadow-sm mr-3 text-blue-600"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div>
+                                    <p class="text-xs text-gray-500">ชั้นปีที่</p>
+                                    <p class="font-semibold text-lg">3</p>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 flex items-center">
+                                <div class="bg-white p-2 rounded-lg shadow-sm mr-3 text-blue-600"><i class="fa-solid fa-building-columns"></i></div>
+                                <div>
+                                    <p class="text-xs text-gray-500">สถานศึกษา</p>
+                                    <p class="font-semibold text-lg">มหาวิทยาลัยราชภัฏสงขลา</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- แนะนำวิชา -->
+                        <h2 class="text-xl font-bold text-gray-800 mb-2 border-t pt-5">รายวิชา การพัฒนาเว็บแอปพลิเคชันด้วยโปรแกรมสำเร็จรูป</h2>
+                        <p class="text-md text-gray-600 mb-6 leading-relaxed">
+                            เนื้อหาครอบคลุมการเรียนรู้หลักการ การออกแบบ และการพัฒนา Web Application ตั้งแต่ระดับพื้นฐาน ไปจนถึงการประยุกต์ใช้ซอฟต์แวร์สำเร็จรูป (CMS) และเฟรมเวิร์ก (Framework) เพื่อสร้างเว็บไซต์ที่ตอบสนองความต้องการได้อย่างมีประสิทธิภาพ
+                        </p>
+                        
+                        <button onclick="showSection('basics')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-md flex items-center group">
+                            เข้าสู่เนื้อหาบทเรียน <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-lg shadow p-6 hover:shadow-lg hover:-translate-y-1 transition duration-300 cursor-pointer" onclick="showSection('basics')">
+                    <div class="bg-orange-100 text-orange-600 w-12 h-12 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">พื้นฐานเว็บไซต์</h3>
+                    <p class="text-gray-600 text-sm">ทำความเข้าใจ HTML, CSS และ JavaScript ซึ่งเป็นหัวใจหลักของการทำเว็บ</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-lg shadow p-6 hover:shadow-lg hover:-translate-y-1 transition duration-300 cursor-pointer" onclick="showSection('cms')">
+                    <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-brands fa-wordpress"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">โปรแกรมสำเร็จรูป (CMS)</h3>
+                    <p class="text-gray-600 text-sm">การสร้างเว็บไซต์อย่างรวดเร็วด้วย WordPress, Joomla หรือระบบ CMS อื่นๆ</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-lg shadow p-6 hover:shadow-lg hover:-translate-y-1 transition duration-300 cursor-pointer" onclick="showSection('frameworks')">
+                    <div class="bg-cyan-100 text-cyan-600 w-12 h-12 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-brands fa-react"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">โมเดิร์น เฟรมเวิร์ก</h3>
+                    <p class="text-gray-600 text-sm">พัฒนาแอปพลิเคชันขั้นสูงด้วย React, Vue, Angular หรือ Laravel</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: พื้นฐาน (Basics) -->
+        <section id="basics" class="content-section section-hidden fade-in">
+            <h2 class="text-3xl font-bold mb-6 text-gray-800 border-b-2 border-blue-200 pb-2"><i class="fa-solid fa-layer-group text-blue-600 mr-2"></i> พื้นฐานการพัฒนาเว็บ (Web Fundamentals)</h2>
+            
+            <div class="space-y-8">
+                <!-- HTML -->
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-orange-500">
+                    <h3 class="text-2xl font-bold mb-3 flex items-center"><i class="fa-brands fa-html5 text-orange-500 mr-2"></i> HTML (HyperText Markup Language)</h3>
+                    <p class="text-gray-700 mb-4">คือภาษาโครงสร้างที่ใช้สร้างหน้าเว็บ เป็นเหมือน "โครงกระดูก" ของเว็บไซต์ ใช้กำหนดว่าส่วนไหนคือหัวข้อ ย่อหน้า รูปภาพ หรือลิงก์</p>
+                    <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="th"&gt;
+&lt;head&gt;
+    &lt;title&gt;เว็บหน้าแรกของฉัน&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;สวัสดีชาวโลก!&lt;/h1&gt;
+    &lt;p&gt;นี่คือย่อหน้าแรกในการเขียนเว็บ&lt;/p&gt;
+    &lt;a href="https://google.com"&gt;ไปที่ Google&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                    </div>
+                </div>
+
+                <!-- CSS -->
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-bold mb-3 flex items-center"><i class="fa-brands fa-css3-alt text-blue-500 mr-2"></i> CSS (Cascading Style Sheets)</h3>
+                    <p class="text-gray-700 mb-4">คือภาษาที่ใช้ตกแต่งหน้าตาของเว็บ เป็นเหมือน "เสื้อผ้าและผิวพรรณ" ใช้จัดการ สี, ขนาดตัวอักษร, การจัดวางตำแหน่ง (Layout) ให้สวยงาม</p>
+                    <div class="code-block">
+/* ตัวอย่างการเขียน CSS พื้นฐาน */
+body {
+    background-color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+}
+
+h1 {
+    color: #0056b3;
+    text-align: center;
+}
+
+.button {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+                    </div>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-400">
+                    <h3 class="text-2xl font-bold mb-3 flex items-center"><i class="fa-brands fa-js text-yellow-500 mr-2"></i> JavaScript (JS)</h3>
+                    <p class="text-gray-700 mb-4">คือภาษาที่ทำให้เว็บโต้ตอบได้ (Interactive) เป็นเหมือน "ระบบประสาทและกล้ามเนื้อ" ใช้สร้างการคำนวณ, ดึงข้อมูล, เปลี่ยนแปลงเนื้อหาหน้าเว็บโดยไม่ต้องรีเฟรช</p>
+                    <div class="code-block">
+// ตัวอย่าง JavaScript พื้นฐาน
+// ฟังก์ชันเมื่อกดปุ่ม
+function showGreeting() {
+    const name = prompt("คุณชื่ออะไร?");
+    if(name) {
+        alert("สวัสดีคุณ " + name + " ยินดีต้อนรับ!");
+        // เปลี่ยนข้อความใน HTML
+        document.getElementById("welcome-msg").innerText = "ยินดีต้อนรับ, " + name;
+    }
+}
+
+// การประกาศตัวแปรและลูป
+let count = 0;
+for(let i = 0; i < 5; i++) {
+    console.log("นับครั้งที่: " + i);
+}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: CMS -->
+        <section id="cms" class="content-section section-hidden fade-in">
+            <h2 class="text-3xl font-bold mb-6 text-gray-800 border-b-2 border-blue-200 pb-2"><i class="fa-solid fa-wand-magic-sparkles text-blue-600 mr-2"></i> โปรแกรมสำเร็จรูป (CMS)</h2>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                <h3 class="text-2xl font-bold mb-4">CMS (Content Management System) คืออะไร?</h3>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    CMS คือ ระบบซอฟต์แวร์ที่ช่วยให้เราสร้างและบริหารจัดการเนื้อหาบนเว็บไซต์ได้อย่างง่ายดาย โดย<strong>ไม่จำเป็นต้องมีความรู้เรื่องการเขียนโปรแกรม (Coding) เชิงลึก</strong> ระบบจะมีหน้าตาควบคุม (Admin Panel) ให้เราใช้งานเหมือนโปรแกรมพิมพ์เอกสารทั่วไป
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                        <h4 class="font-bold text-green-700 mb-2"><i class="fa-solid fa-check-circle mr-1"></i> ข้อดี</h4>
+                        <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1">
+                            <li>สร้างเว็บได้รวดเร็ว ประหยัดเวลาและงบประมาณ</li>
+                            <li>มีระบบจัดการเนื้อหา บทความ รูปภาพ สำเร็จรูป</li>
+                            <li>มี Theme (หน้าตา) และ Plugin (ส่วนเสริม) ให้โหลดใช้จำนวนมาก</li>
+                            <li>ดูแลรักษาง่าย อัปเดตเนื้อหาเองได้ตลอดเวลา</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                        <h4 class="font-bold text-red-700 mb-2"><i class="fa-solid fa-times-circle mr-1"></i> ข้อจำกัด</h4>
+                        <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1">
+                            <li>อาจมีความช้า หากติดตั้ง Plugin มากเกินไป</li>
+                            <li>ปรับแต่งโครงสร้างระดับลึกได้ยากกว่าการเขียนโค้ดเองทั้งหมด</li>
+                            <li>เป้าหมายการโจมตีของแฮกเกอร์สูง (ต้องหมั่นอัปเดตระบบ)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-4 mt-8">โปรแกรม CMS ยอดนิยม</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- WordPress -->
+                <div class="bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition">
+                    <div class="bg-blue-900 text-white p-4 text-center">
+                        <i class="fa-brands fa-wordpress text-5xl mb-2"></i>
+                        <h4 class="text-xl font-bold">WordPress</h4>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-gray-600 text-sm mb-3">CMS ที่ได้รับความนิยมอันดับ 1 ของโลก มีส่วนแบ่งการตลาดเกิน 40% เหมาะสำหรับทำเว็บบล็อก, เว็บบริษัท ไปจนถึงเว็บขายของ (WooCommerce)</p>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">PHP</span>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">MySQL</span>
+                    </div>
+                </div>
+                <!-- Joomla -->
+                <div class="bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition">
+                    <div class="bg-gradient-to-r from-blue-600 to-green-500 text-white p-4 text-center">
+                        <i class="fa-brands fa-joomla text-5xl mb-2"></i>
+                        <h4 class="text-xl font-bold">Joomla</h4>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-gray-600 text-sm mb-3">รองรับโครงสร้างเนื้อหาที่ซับซ้อนกว่า WordPress เหมาะกับเว็บองค์กรที่มีระบบสมาชิกหลากหลายระดับ หรือมีระบบจัดการที่ซับซ้อน</p>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">PHP</span>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">MySQL</span>
+                    </div>
+                </div>
+                <!-- Shopify/Wix (Website Builders) -->
+                <div class="bg-white border rounded-lg overflow-hidden shadow hover:shadow-md transition">
+                    <div class="bg-gray-800 text-white p-4 text-center">
+                        <i class="fa-solid fa-globe text-5xl mb-2"></i>
+                        <h4 class="text-xl font-bold">Wix / Shopify</h4>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-gray-600 text-sm mb-3">ระบบสำเร็จรูปประเภท SaaS (Website Builder) แค่ลากวาง (Drag & Drop) ก็ได้เว็บสวยงาม เหมาะกับธุรกิจ E-commerce (Shopify) หรือเว็บทั่วไป</p>
+                        <span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">No-Code</span>
+                        <span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Cloud Hosted</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Frameworks -->
+        <section id="frameworks" class="content-section section-hidden fade-in">
+            <h2 class="text-3xl font-bold mb-6 text-gray-800 border-b-2 border-blue-200 pb-2"><i class="fa-solid fa-code-branch text-blue-600 mr-2"></i> การพัฒนาด้วยเฟรมเวิร์ก (Frameworks)</h2>
+            <p class="text-gray-700 mb-6">
+                Framework คือ "กรอบการทำงาน" ที่นักพัฒนาสร้างไว้ล่วงหน้า มีโครงสร้างโค้ดและไลบรารีพื้นฐานให้พร้อม เพื่อให้นักพัฒนาคนอื่นสามารถสร้างแอปพลิเคชันได้รวดเร็ว ปลอดภัย และเป็นระเบียบมาตรฐานมากขึ้น
+            </p>
+
+            <!-- Frontend -->
+            <h3 class="text-2xl font-bold mb-4 mt-8 text-indigo-700 border-l-4 border-indigo-700 pl-3">Frontend Frameworks (ส่วนแสดงผล)</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-5 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold flex items-center mb-2"><i class="fa-brands fa-react text-cyan-500 mr-2"></i> React.js</h4>
+                    <p class="text-sm text-gray-600 mb-3">พัฒนาโดย Facebook ใช้สร้าง UI แบบ Component-based เป็นที่นิยมอย่างมากในปัจจุบัน</p>
+                    <div class="code-block text-xs">
+import React, { useState } from 'react';
+
+function CounterApp() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div className="app"&gt;
+      &lt;h2&gt;คุณกดปุ่มไป {count} ครั้ง&lt;/h2&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        กดฉันสิ
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+export default CounterApp;
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold flex items-center mb-2"><i class="fa-brands fa-css3 text-teal-500 mr-2"></i> Tailwind CSS (UI Framework)</h4>
+                    <p class="text-sm text-gray-600 mb-3">Utility-first CSS framework ช่วยให้เขียน CSS ภายในคลาสของ HTML ได้เลย (เว็บนี้ก็ใช้ Tailwind)</p>
+                    <div class="code-block text-xs">
+&lt;!-- ตัวอย่างการสร้างปุ่มสวยๆ ด้วย Tailwind --&gt;
+&lt;button class="bg-blue-500 hover:bg-blue-700 
+               text-white font-bold 
+               py-2 px-4 rounded-full 
+               shadow-lg transition-transform 
+               hover:scale-105"&gt;
+    บันทึกข้อมูล
+&lt;/button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend -->
+            <h3 class="text-2xl font-bold mb-4 mt-8 text-green-700 border-l-4 border-green-700 pl-3">Backend Frameworks (ส่วนประมวลผล)</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold flex items-center mb-2"><i class="fa-brands fa-node-js text-green-600 mr-2"></i> Node.js (Express)</h4>
+                    <p class="text-sm text-gray-600 mb-3">ใช้ JavaScript เขียนฝั่งเซิร์ฟเวอร์ Express เป็นเฟรมเวิร์กที่เบาและยืดหยุ่นสูง สร้าง API ได้เร็ว</p>
+                    <div class="code-block text-xs">
+const express = require('express');
+const app = express();
+const port = 3000;
+
+// สร้างเส้นทาง API
+app.get('/api/users', (req, res) =&gt; {
+  res.json([
+    { id: 1, name: 'สมชาย' },
+    { id: 2, name: 'สมศรี' }
+  ]);
+});
+
+app.listen(port, () =&gt; {
+  console.log(`เซิร์ฟเวอร์รันที่พอร์ต ${port}`);
+});
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold flex items-center mb-2"><i class="fa-brands fa-php text-indigo-400 mr-2"></i> Laravel (PHP)</h4>
+                    <p class="text-sm text-gray-600 mb-3">เฟรมเวิร์ก PHP ยอดนิยม มีระบบจัดการครบครัน ทั้งการจัดการ Database, Authentication, และ MVC</p>
+                    <div class="code-block text-xs">
+&lt;?php
+namespace App\Http\Controllers;
+use App\Models\User;
+use Illuminate\Http\Request;
+
+class UserController extends Controller
+{
+    // ดึงข้อมูลผู้ใช้ทั้งหมด
+    public function index()
+    {
+        $users = User::all();
+        return response()-&gt;json($users);
+    }
+}
+?&gt;
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Tools -->
+        <section id="tools" class="content-section section-hidden fade-in">
+            <h2 class="text-3xl font-bold mb-6 text-gray-800 border-b-2 border-blue-200 pb-2"><i class="fa-solid fa-hammer text-blue-600 mr-2"></i> เครื่องมือที่จำเป็น (Essential Tools)</h2>
+            <p class="text-gray-700 mb-8">การพัฒนาแอปพลิเคชันยุคใหม่ไม่ได้มีแค่ภาษาโปรแกรม แต่ต้องใช้เครื่องมือเหล่านี้เพื่อประสิทธิภาพและการทำงานเป็นทีม</p>
+            
+            <div class="space-y-6">
+                <!-- VS Code -->
+                <div class="flex flex-col md:flex-row bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="bg-blue-500 md:w-48 flex items-center justify-center p-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg" alt="VS Code" class="w-24 h-24 drop-shadow-md">
+                    </div>
+                    <div class="p-6 flex-1">
+                        <h3 class="text-2xl font-bold mb-2">Visual Studio Code (VS Code)</h3>
+                        <p class="text-gray-600 mb-3">โปรแกรม Text Editor ฟรีจาก Microsoft ที่นักพัฒนาเว็บทั่วโลกนิยมใช้มากที่สุด เบา ทำงานเร็ว และมี Extensions (ส่วนเสริม) ให้โหลดมหาศาล</p>
+                        <p class="text-sm font-semibold text-gray-800">ส่วนเสริมที่แนะนำ:</p>
+                        <ul class="list-disc pl-5 text-sm text-gray-600 mt-1">
+                            <li>Live Server (รันเว็บดูผลลัพธ์ทันที)</li>
+                            <li>Prettier (จัดระเบียบโค้ดอัตโนมัติ)</li>
+                            <li>Auto Rename Tag (แก้แท็ก HTML ง่ายขึ้น)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Git & GitHub -->
+                <div class="flex flex-col md:flex-row bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="bg-gray-800 md:w-48 flex items-center justify-center p-6 space-x-2">
+                        <i class="fa-brands fa-git-alt text-orange-500 text-6xl drop-shadow-md"></i>
+                        <i class="fa-brands fa-github text-white text-6xl drop-shadow-md"></i>
+                    </div>
+                    <div class="p-6 flex-1">
+                        <h3 class="text-2xl font-bold mb-2">Git & GitHub</h3>
+                        <p class="text-gray-600 mb-3"><strong>Git:</strong> ระบบควบคุมเวอร์ชัน (Version Control) ช่วยให้เราบันทึกประวัติการเขียนโค้ด ย้อนเวลากลับไปดูโค้ดเก่าได้ และทำงานร่วมกับทีมได้โดยโค้ดไม่ทับกัน</p>
+                        <p class="text-gray-600 mb-3"><strong>GitHub:</strong> พื้นที่เก็บบนคลาวด์สำหรับฝากไฟล์โปรเจกต์ที่ใช้ Git ทำให้แชร์งานกันง่าย</p>
+                        <div class="bg-gray-100 p-3 rounded border text-sm font-mono text-gray-800">
+                            git init<br>
+                            git add .<br>
+                            git commit -m "อัปเดตหน้าแรก"<br>
+                            git push origin main
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database -->
+                <div class="flex flex-col md:flex-row bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="bg-blue-100 md:w-48 flex items-center justify-center p-6">
+                        <i class="fa-solid fa-database text-blue-600 text-6xl drop-shadow-md"></i>
+                    </div>
+                    <div class="p-6 flex-1">
+                        <h3 class="text-2xl font-bold mb-2">Databases (ฐานข้อมูล)</h3>
+                        <p class="text-gray-600 mb-3">ที่เก็บข้อมูลทั้งหมดของแอปพลิเคชัน เช่น ข้อมูลผู้ใช้, รหัสผ่าน, บทความ, สินค้า</p>
+                        <div class="grid grid-cols-2 gap-4 mt-2">
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-800">SQL (Relational)</h4>
+                                <p class="text-xs text-gray-600">เก็บเป็นตาราง มีความสัมพันธ์กันชัดเจน เช่น MySQL, PostgreSQL</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-800">NoSQL (Document)</h4>
+                                <p class="text-xs text-gray-600">เก็บเป็นเอกสารยืดหยุ่น เช่น MongoDB, Firebase Firestore</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center mt-auto">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="mb-2"><i class="fa-solid fa-laptop-code text-blue-400 mr-2"></i> สื่อการเรียนรู้วิชา การพัฒนาเว็บแอปพลิเคชันด้วยโปรแกรมสำเร็จรูป</p>
+            <p class="text-sm text-gray-500">จัดทำโดย นาย ธารวิน ขวัญนุ้ย (674295039) มหาวิทยาลัยราชภัฏสงขลา</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Navigation -->
+    <script>
+        // ฟังก์ชันเปลี่ยนหน้า
+        function showSection(sectionId) {
+            // 1. ซ่อนทุกเนื้อหา
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => {
+                sec.classList.add('section-hidden');
+            });
+
+            // 2. แสดงเนื้อหาที่เลือก
+            const targetSection = document.getElementById(sectionId);
+            if(targetSection) {
+                targetSection.classList.remove('section-hidden');
+            }
+
+            // 3. จัดการสถานะปุ่มเมนู (สีปุ่ม)
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                // ลบสี active ออกทั้งหมด
+                btn.classList.remove('bg-blue-900');
+                btn.classList.add('hover:bg-blue-700');
+                
+                // ถ้ารหัสตรงกัน ให้เพิ่มสี active
+                if(btn.dataset.target === sectionId) {
+                    btn.classList.add('bg-blue-900');
+                    btn.classList.remove('hover:bg-blue-700');
+                }
+            });
+
+            // เลื่อนจอขึ้นด้านบนเมื่อเปลี่ยนหน้า
+            window.scrollTo(0, 0);
+        }
+
+        // ฟังก์ชันเปิด-ปิดเมนูบนมือถือ
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
